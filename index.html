@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SVG Que Carrega - O logo pesa 86 MB? Confira se o SVG carrega carga escondida</title>
+<meta name="description" content="Inspetor local e desktop de SVG que detecta carga escondida em metadados, base64 gigante, script e referência externa, no padrão da campanha CryRaster de dezembro de 2026. Sem executar o arquivo, sem enviar nada.">
+<meta name="theme-color" content="#101418">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="SVG Que Carrega">
+<meta property="og:description" content="Inspetor local e desktop de SVG que detecta carga escondida em metadados, base64 gigante, script e referência externa, no padrão da campanha CryRaster de dezembro de 2026. Sem executar o arquivo, sem enviar nada.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SVG Que Carrega", "url": "https://manoelvictord.github.io/svg-que-carrega/", "description": "Inspetor local e desktop de SVG que detecta carga escondida em metadados, base64 gigante, script e referência externa, no padrão da campanha CryRaster de dezembro de 2026. Sem executar o arquivo, sem enviar nada.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-inspetor">
+<a class="skip-link" href="#conteúdo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="marca" role="img" aria-label="SVG Que Carrega: O logo pesa 86 MB? Confira se o SVG carrega carga escondida">
+      <p class="marca-nome" aria-hidden="true">SVG Que Carrega</p>
+      <p class="marca-tipo" aria-hidden="true">Desktop · lote de 31/12/2026</p>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">Inspetor local de SVG · campanha CryRaster, dezembro de 2026</p>
+      <h1>O logo pesa 86 MB? Confira se o SVG carrega carga escondida</h1>
+      <p class="sub">A campanha <strong>CryRaster</strong> escondeu um instalador Windows criptografado de <strong>64 MB</strong> nos metadados de um logo SVG em pacote npm, sem script de instalação para o scanner ver. Cole o arquivo aqui e confira metadados, base64, script e referência externa, sem executar nada.</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir">Conferir com os seus dados</h2>
+    <p class="ajuda">Tudo roda neste aparelho. Nada é enviado, nenhuma conta é pedida e nenhuma senha, CPF ou cartão entra aqui.</p>
+    <form id="form-conferencia" novalidate>
+        <div class="campo"><label for="campo-nomeArquivo">Nome do arquivo</label><input id="campo-nomeArquivo" name="nomeArquivo" type="text" autocomplete="off" aria-describedby="ajuda-nomeArquivo"><p class="ajuda" id="ajuda-nomeArquivo">Exemplo: brand.svg</p></div>
+        <div class="campo"><label for="campo-tamanhoKb">Tamanho do arquivo em KB</label><input id="campo-tamanhoKb" name="tamanhoKb" type="number" step="any" inputmode="decimal" aria-describedby="ajuda-tamanhoKb"><p class="ajuda" id="ajuda-tamanhoKb">Logo comum tem poucos KB. 86 MB são cerca de 88064 KB.</p></div>
+        <div class="campo"><label for="campo-origem">De onde o arquivo veio</label><select id="campo-origem" name="origem"><option value="npm">Pacote npm</option><option value="site">Site ou fornecedor</option><option value="email">E-mail ou anexo</option><option value="repositorio">Repositório</option><option value="outro">Outro</option></select></div>
+        <div class="campo"><label for="campo-conteudo">Conteúdo do SVG em texto</label><textarea id="campo-conteudo" name="conteudo" rows="6" maxlength="20000" aria-describedby="ajuda-conteudo"></textarea><p class="ajuda" id="ajuda-conteudo">Abra o SVG em editor de texto, copie e cole aqui. Nada é executado nem enviado.</p></div>
+      <div class="acoes-form">
+        <button type="submit" class="botao-principal">Conferir</button>
+        <button type="button" id="botao-exemplo" class="botao-secundario">Ver exemplo</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos">Salvos neste aparelho</h2>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-form">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos em JSON</button>
+      <label class="botao-secundario rotulo-importar" for="importar">Importar salvos</label>
+      <input id="importar" type="file" accept="application/json" class="oculto">
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li><strong>cryraster</strong>: SafeDep, campanha CryRaster (18/12/2026), repercutida pelo The Hacker News em 28/12/2026: três pacotes npm dividiam o kit, o logo SVG de 86 MB guardava instalador criptografado de 64 MB nos metadados e nenhum pacote público rodava na instalação (fonte de 18/12/2026).</li>
+        <li><strong>metadado</strong>: SafeDep (18/12/2026): o desenho visível do logo tinha 734 bytes e o restante era um bloco base64 dentro do elemento metadata (fonte de 18/12/2026).</li>
+        <li><strong>svg-script</strong>: Boas práticas de Cybersecurity para SVG: elemento script, atributo de evento e referência externa transformam imagem em código executável na origem da página (fonte de 18/12/2026).</li>
+    </ul>
+    <p>Dados conferidos em 31/12/2026 e válidos até 31/03/2027. Depois dessa data o teste de frescor do repositório falha de propósito até as fontes serem reconferidas. Ferramenta educativa e local, sem vínculo com órgão público, banco, loja ou plataforma citada.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>SVG Que Carrega · código aberto em <a href="https://github.com/ManoelVictorD/svg-que-carrega">github.com/ManoelVictorD/svg-que-carrega</a> · grátis, offline e sem cadastro.</p>
+</footer>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

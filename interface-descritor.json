@@ -1,0 +1,29 @@
+{
+  "nome": "svg-que-carrega",
+  "tipo_interface": "Desktop",
+  "secoes": [
+    "terminal-topo",
+    "raio-x-arquivo",
+    "formulario",
+    "resultado",
+    "fontes"
+  ],
+  "header_nav": "terminal-esquerda",
+  "cards": {
+    "geometria": "linhas-forenses",
+    "raio": "4px",
+    "sombra": "nenhuma",
+    "colunas": 2
+  },
+  "tipografia": {
+    "display": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "corpo": "Liberation Sans",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "16px",
+    "container": "980px"
+  },
+  "grafico": "medidor-risco",
+  "rolagem": "pagina-unica"
+}

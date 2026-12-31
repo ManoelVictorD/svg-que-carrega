@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden do exemplo > titulo, veredito e contadores estaveis 1`] = `
+[
+  "Pontuação de risco",
+  "Tamanho declarado",
+  "Metadados no trecho",
+  "Maior bloco base64",
+  "Scripts e handlers",
+]
+`;
+
+exports[`golden do exemplo > titulo, veredito e contadores estaveis 2`] = `
+[
+  "grave",
+  "atencao",
+  "grave",
+  "atencao",
+]
+`;
