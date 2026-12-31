@@ -134,7 +134,7 @@ export function avaliar(e, hoje) {
   const suspeito = !grave && a.pontos >= 25;
   const r = resultadoBase(grave ? 'grave' : suspeito ? 'atencao' : 'ok',
     grave ? 'Carga escondida provável' : suspeito ? 'Suspeito, não abra no projeto' : 'Sem sinal de carga',
-    grave ? 'CARGA ESCONDIDA: NAO USE ESTE SVG' : suspeito ? 'SUSPEITO: ISOLAR E CONFERIR' : 'SEM SINAL DE CARGA ESCONDIDA',
+    grave ? 'CARGA ESCONDIDA: NÃO USE ESTE SVG' : suspeito ? 'SUSPEITO: ISOLAR E CONFERIR' : 'SEM SINAL DE CARGA ESCONDIDA',
     grave
       ? `O arquivo ${e.nomeArquivo} tem ${numero(e.tamanhoKb)} KB, mas o desenho visível ocupa cerca de ${numero(a.desenhoKb, 1)} KB no trecho colado. O bloco de metadados e o tamanho do base64 são o padrão da campanha CryRaster: instalador criptografado escondido em logo SVG, sem script de instalação para o scanner ver.`
       : suspeito
