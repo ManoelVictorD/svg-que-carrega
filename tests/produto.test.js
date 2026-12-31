@@ -120,7 +120,7 @@ describe('nucleo do produto', () => {
 });
 
 describe('utilidades puras', () => {
-  it('datas com virada de mes, ano e bissexto', () => {
+  it('datas com virada de mês, ano e bissexto', () => {
     expect(parseData('2026-02-30')).toBeNull();
     expect(parseData('lixo')).toBeNull();
     expect(parseData(42)).toBeNull();
