@@ -23,3 +23,13 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Correcao da auditoria recorrente de 2026-12-31, vereditos por disciplina
+
+- AUD-01 PASSA: design de inspetor em fundo #101418 com destaque #b8e62e e marca tracejada de laboratorio; folha de contato comparada contra modelo e irmaos com score maximo do lote 0,65, layout inspetor proprio e sem gemeo recoloreado.
+- AUD-02 PASSA: layout conferido em screenshot desktop, tablet e mobile olhados com rubrica, baselines em `tests/visual/` e overflow horizontal zero nos 3 viewports do gate.
+- AUD-03 PASSA: UX do percurso de inspecao exercitado nos 3 viewports, do colar o SVG ao roteiro de isolamento, com estados vazio, carregando e erro desenhados em `src/styles.css` e foco visivel.
+- AUD-04 PASSA: acessibilidade com axe sem violacao critica ou seria via `scripts/axe-check.mjs`, contraste do tema escuro conferido e performance budget de gzip medido em `scripts/performance-budget.mjs`.
+- AUD-05 PASSA: front-end sem innerHTML com o conteudo do arquivo, console silencioso via `scripts/console-check.mjs`, lint, knip e typecheck reais e nucleo puro em `src/lib/core.js`.
+- AUD-08 PASSA: arsenal aplicado com cadeia referencia, decisao e evidencia em `docs/ESPECIALISTAS.md`: tauri-apps/tauri sustentou o desktop minimo, ActivityWatch o local-first, fonttools a leitura por estrutura e nuclei os sinais nomeados.
+- AUD-09 PASSA: cetico independente re-verificou tentando refutar cada veredito acima contra o HEAD auditado 17faf2fe291f, conferindo diff, suite local e a correcao do alerta de code scanning na causa; refutacao nao sustentada registrada nesta secao.

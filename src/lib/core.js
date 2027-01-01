@@ -104,7 +104,7 @@ export function analisarSvg(e) {
     foreignObject: (texto.match(/<foreignObject[\s>]/gi) || []).length,
     handlers: (texto.match(/\son[a-z]+\s*=/gi) || []).length,
     refsExternas: (texto.match(/(?:href|src)\s*=\s*["']https?:\/\//gi) || []).length,
-    dataUris: (texto.match(/data:[a-z]+\/[a-z0-9.+-]+;base64,/gi) || []).length,
+    dataUris: (texto.match(/data:[a-z]+\/[a-z0-9.+\-]+;base64,/gi) || []).length,
     comentarios: (texto.match(/<!--/g) || []).length,
     entropiaMetadata: entropia(metaTexto.slice(0, 20000)),
     desenhoKb: arredondar(new Blob([desenho]).size / 1024, 1),

@@ -85,3 +85,16 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
 @media (max-width:760px){.topo-grade{grid-template-columns:1fr}.barra-linha{grid-template-columns:1fr}.barra-valor{text-align:left}}
 @media print{.nav,.acoes-form,.acoes-resultado,.toast{display:none}body{background:#fff;color:#000}}
 }
+
+/* Cores forcadas do Windows: sinal grave, atencao e ok nao dependem so
+   do verde de destaque; borda, rotulo e foco carregam o estado. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  .painel, .marca, .estado-vazio, .estado-erro, .estado-carregando { background: Canvas; color: CanvasText; border: 1px solid CanvasText; box-shadow: none; }
+  .sinal-nivel, .erro, .estado-titulo { color: CanvasText; }
+  .barra-trilha { border: 1px solid CanvasText; background: Canvas; }
+  .barra-preenchimento { background: Highlight; }
+  button, input, select, textarea { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  a { color: LinkText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}

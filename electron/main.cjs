@@ -2,7 +2,7 @@
 // Janela isolada: sem integração com Node no renderizador, sem
 // módulo remoto e navegação externa bloqueada. O conteúdo é o
 // mesmo build estático da versão web, carregado de arquivo local.
-const { app, BrowserWindow, shell } = require('electron');
+const { app, BrowserWindow, session, shell } = require('electron');
 const path = require('node:path');
 
 function criarJanela() {
@@ -26,7 +26,14 @@ function criarJanela() {
   janela.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
   return janela;
 }
-app.whenReady().then(criarJanela);
+// Inspecionar SVG e ler texto: camera, microfone, localizacao e
+// notificacao nao tem uso aqui, entao toda permissao do renderer e
+// negada por padrao, sem excecao nomeada.
+app.whenReady().then(() => {
+  session.defaultSession.setPermissionRequestHandler((_wc, _permissao, callback) => callback(false));
+  session.defaultSession.setPermissionCheckHandler(() => false);
+  criarJanela();
+});
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });

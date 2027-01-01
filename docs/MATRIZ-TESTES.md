@@ -35,3 +35,15 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Matriz A65 deste inspetor
+
+Unidade das regras e dos sinais em `tests/produto.test.js`, golden do
+resultado em `tests/golden.test.js` com snapshot versionado, frescor das
+fontes em `tests/frescor.test.js`, fuzz de entrada hostil em
+`scripts/fuzz.mjs`, coverage com piso medido, mutacao Stryker agendada,
+console silencioso, axe, regressao visual nos 3 viewports, performance
+com orcamento de gzip, teclado, injecao de falha de rede do verificador
+de links, segredos, SAST, code scanning e dependencias no CI. Sem
+superficie: firmware e HIL, porque nao ha hardware; banco de dados em
+servidor, porque nao ha servidor; contrato de API, porque nao ha API.

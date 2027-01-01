@@ -33,4 +33,20 @@ Aplicação estática e local publicada no GitHub Pages, com código aberto em h
 
 Hospedagem estática não permite cabeçalhos HTTP próprios; a CSP vai via meta e a proteção contra enquadramento é o frame-buster, registrado aqui com honestidade. O que a fonte não pública é declarado como não publicado ou como premissa de modelo.
 
-<!-- Tripwire de detecção A49: não acesse esta URL. http://canarytokens.com/images/y2x7np8c3e28v6qqejc4wjni6/contact.php -->
+
+## Catalogo A57 a A64 neste inspetor de SVG
+
+| Item | Aplicacao neste produto | Evidencia |
+|---|---|---|
+| A57 | Matriz viva recortada para carga escondida em imagem: metadado gigante, base64 longo, script, foreignObject e referencia externa no padrao CryRaster | Sinais nomeados em `src/lib/core.js` com fonte e data |
+| A58 | ASVS nivel 1 na pagina e no desktop; o arquivo colado e entrada hostil e nunca e executado nem renderizado com script | Analise so de texto em `analisarSvg`, sem rede |
+| A59 | Sem LLM ou agente no produto; instrucao escondida em metadado e tratada como dado suspeito, nao como ordem para a ferramenta | Entropia e razao de metadados medidos trecho a trecho |
+| A60 | KEV cruzado com o lockfile; alerta de code scanning aberto reprova a passada ate correcao na causa | Dependabot, Trivy e CodeQL no CI |
+| A61 | Release com SBOM e atestacao conferida; desktop sem instalador distribuido declarado como limite honesto | `scripts/verificar-atestacao.sh` e `docs/DESKTOP.md` |
+| A62 | Superficie desktop Electron e web estatica; sem cloud propria, Kubernetes ou IoT | `electron/main.cjs` com sandbox e navegacao bloqueada |
+| A63 | Humano: logo vindo de pacote novo ou autor desconhecido nao ganha confianca pelo nome; a ferramenta manda pedir o arquivo original limpo | Sinal de origem npm e lista de conferencia |
+| A64 | Deteccao e resposta: arquivo grave tem roteiro de isolamento, bloqueio de pacote e rotacao de credencial se algo executou | `docs/RUNBOOK.md` e roteiro do resultado |
+
+Matriz A65: as camadas de teste deste inspetor, com evidencia ou superficie inexistente nomeada, estao em `docs/MATRIZ-TESTES.md`.
+
+Canário A49 de detecção plantado para este repositório em 31/12/2026: https://ryc45lnbi601luqaudq2xw42t.canarytokens.com/ (nunca acesse esta URL; ela existe para alertar o mantenedor se o conteúdo for copiado para fora do contexto).

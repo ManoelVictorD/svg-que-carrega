@@ -39,3 +39,31 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Vereditos ESP-01 a ESP-21 na correcao de 2026-12-31
+
+Referencia, decisao e evidencia por departamento, amarrados ao HEAD auditado e reverificados nesta passada. N/A somente por superficie inexistente nomeada.
+
+| Departamento | Veredito | Evidencia neste produto |
+|---|---|---|
+| ESP-01 produto | PASSA | inspetor de SVG com carga escondida no padrao CryRaster de 64 MB em metadado, recorte em `docs/PRODUTO.md` |
+| ESP-02 arquitetura | PASSA | nucleo puro `analisarSvg` em `src/lib/core.js`, validadores e armazenamento local separados, sem servidor |
+| ESP-03 UX/UI | PASSA | layout inspetor com marca de laboratorio, sinal por sinal com fonte e roteiro de isolamento |
+| ESP-04 front-end | PASSA | Vite com DOM por textContent; o conteudo do arquivo nunca vira marcacao nem script |
+| ESP-05 back-end/API | N/A | sem servidor nem API; superficie inexistente, a analise roda no aparelho |
+| ESP-06 dados/BI | N/A | sem painel de BI; superficie inexistente, as metricas sao do arquivo inspecionado |
+| ESP-07 mobile | PASSA | pagina responsiva conferida em viewport de celular no gate visual, alvos de toque de 44px |
+| ESP-08 desktop | PASSA | Electron com sandbox, isolamento de contexto, navegacao externa bloqueada e permissoes negadas por padrao em `electron/main.cjs` |
+| ESP-09 IoT/embarcado | N/A | sem hardware ou firmware; superficie inexistente nomeada |
+| ESP-10 cloud/DevOps/SRE | PASSA | Pages por workflow, uptime, frescor das fontes e runbook de operacao em `docs/` |
+| ESP-11 seguranca ofensiva | PASSA | exemplos hostis de metadado e base64 nos testes, fuzz de entrada e assinatura de executavel detectada |
+| ESP-12 defensiva/AppSec | PASSA | CSP, frame-buster, SAST, segredos, dependencias e code scanning tratados na causa |
+| ESP-13 privacidade/LGPD | PASSA | arquivo colado nao sai do aparelho; sem conta, sem telemetria e sem envio |
+| ESP-14 QA/testes | PASSA | matriz A65 em `docs/MATRIZ-TESTES.md`, golden de resultado, mutacao Stryker e gate visual |
+| ESP-15 performance | PASSA | orcamento de gzip e budget medido em `scripts/performance-budget.mjs` |
+| ESP-16 acessibilidade | PASSA | axe nos 3 viewports, teclado, foco visivel e cores forcadas em `src/styles.css` |
+| ESP-17 codigo limpo | PASSA | lint real, knip, format check e nenhum monolito de UI |
+| ESP-18 documentacao/DX | PASSA | README com a dor e fontes datadas, desktop e dicionario de dados em `docs/` |
+| ESP-19 release/supply chain | PASSA | lockfile, actions por SHA com actions.lock, SBOM e atestacao conferida |
+| ESP-20 observabilidade/incidente | PASSA | runbook do inspetor, SLO e resposta a incidente em `docs/` |
+| ESP-21 dados/ML/IA | N/A | sem modelo de ML; superficie inexistente, deteccao por sinais deterministicos e entropia |

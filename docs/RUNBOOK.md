@@ -1,25 +1,62 @@
-# Operação do dia a dia do SVG Que Carrega
+# Runbook do inspetor: SVG Que Carrega
 
-Produto do tipo Desktop, lote de 31/12/2026, row 4002 do Painel de Publicações, aprovado por Manoel em 31/12/2026 na retomada integral dos lotes nomeados.
+Inspetor local e desktop que le o texto de um SVG e aponta carga
+escondida em metadados, base64 gigante, script e referencia externa,
+sem executar o arquivo e sem enviar nada. Operar e manter o inspetor
+confiavel justamente quando o arquivo inspecionado e o suspeito.
 
-## Dor e recorte
+## 1. Subir versao nova do inspetor
 
-Campanha CryRaster escondeu instalador Windows criptografado de 64 MB no bloco de metadados de um SVG de logo em pacote npm, sem script de instalação, e scanner que só olha postinstall não vê (SafeDep, dezembro de 2026).
+1. Rodar `npm test`, `npm run lint` e `npm run build` na arvore nova.
+2. Conferir os exemplos: SVG limpo sem sinal, SVG com metadado gigante
+   reprovando como carga escondida provavel e SVG com script reprovando
+   como codigo executavel.
+3. Push na main dispara CI e deploy do Pages; so considerar subida com
+   os dois verdes e o alerta de code scanning zerado no HEAD.
+4. Abrir https://manoelvictord.github.io/svg-que-carrega/ como usuario
+   e repetir a inspecao do exemplo grave na tela publicada.
 
-Inspetor local e desktop de SVG que detecta carga escondida em metadados, base64 gigante, script e referência externa, no padrão da campanha CryRaster de dezembro de 2026. Sem executar o arquivo, sem enviar nada.
+## 2. Saude e frescor das fontes
 
-## Fatos deste documento
+- Fontes cryraster, metadado e svg-script conferidas em 31/12/2026 e
+  validas ate 31/03/2027; `npm run check:frescor` e o workflow diario
+  reprovam ao vencer, e fonte vencida nao se prorroga sem reconferencia.
+- Uptime do Pages e CI verde no HEAD sao o sinal de disponibilidade;
+  nao ha telemetria de uso, por desenho local-first.
+- Gate visual com axe, console silencioso e baselines nos 3 viewports;
+  divergencia de screenshot se olha antes de aceitar baseline nova.
+- Injecao de falha de rede em `scripts/falha-rede-check.py` prova
+  latencia, corte e timeout do verificador de links, nao do inspetor,
+  que nao faz rede com o arquivo do usuario.
 
-- Campos de entrada: nomeArquivo, tamanhoKb, origem, conteudo.
-- Fontes com data: cryraster (2026-12-18); metadado (2026-12-18); svg-script (2026-12-18).
-- Dados conferidos em 31/12/2026, válidos até 31/03/2027, com mecanismo que falha ao vencer.
-- Número que a fonte não pública entra como não publicado ou como premissa declarada, nunca como zero inventado.
-- Tudo roda localmente, sem conta, sem telemetria e sem pedir senha, CPF ou cartão.
+## 3. Diagnostico de incidente
 
-## Verificação
+- Alerta novo de code scanning: ler a regra e o local, corrigir a causa
+  no codigo e so entao esperar o fechamento no proximo scan; dispensar
+  sem correcao nao e procedimento deste repo.
+- Exemplo grave parou de reprovar: rodar `tests/produto.test.js` e
+  conferir maiorBase64, razaoMetadata e magicSuspeito em
+  `src/lib/core.js` antes de qualquer ajuste de limiar.
+- Desktop nao abre o build: conferir `electron/main.cjs`, caminho de
+  `dist/index.html` e permissoes negadas; o inspetor nao pede camera,
+  microfone nem localizacao para ler um arquivo de texto.
+- Pagina fora do ar com CI verde: olhar o workflow de deploy do Pages
+  antes de tocar no codigo do inspetor.
 
-Os gates do repositório cobrem lint, design, código morto, links, tipos, testes com coverage, fuzz, build, console silencioso, axe, regressão visual, performance, segredos, SAST e dependências. O resultado de cada rodada fica no CI do HEAD publicado e no log do lote.
+## 4. Rollback quando o inspetor erra
 
-## Limite honesto
+Versao que deixa passar carga escondida sai do ar primeiro e se corrige
+depois: republicar o commit anterior conhecido bom pela API, sem
+reescrever historico, repetir os tres exemplos na pagina e registrar o
+caso no CHANGELOG. Arquivo suspeito nunca entra no repositorio como
+fixture real; exemplo hostil e sintetico e pequeno, sempre.
 
-Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+## 5. Escalacao e contatos
+
+Mantenedor: Manoel Victor Duarte, repositorio
+ManoelVictorD/svg-que-carrega. Campanha nova escondendo carga em imagem
+entra como issue com fonte, data e sinais observados, sem anexar a
+carga; vulnerabilidade desta ferramenta vai pelo canal privado de
+`SECURITY.md`. Se um SVG grave ja tiver sido executado na maquina de
+alguem, a escalacao e o roteiro do proprio resultado: isolar, bloquear
+os pacotes, trocar credenciais expostas e registrar hash, nessa ordem.
