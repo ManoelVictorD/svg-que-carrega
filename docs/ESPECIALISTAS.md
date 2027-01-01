@@ -67,3 +67,36 @@ Referencia, decisao e evidencia por departamento, amarrados ao HEAD auditado e r
 | ESP-19 release/supply chain | PASSA | lockfile, actions por SHA com actions.lock, SBOM e atestacao conferida |
 | ESP-20 observabilidade/incidente | PASSA | runbook do inspetor, SLO e resposta a incidente em `docs/` |
 | ESP-21 dados/ML/IA | N/A | sem modelo de ML; superficie inexistente, deteccao por sinais deterministicos e entropia |
+
+## Passada ESP-08 a ESP-14 de 2027-01-01 (A204)
+
+HEAD base: 32c9d7dd55976e3b69e1ac5468ef14fbd1339cee. Superficie
+conferida no codigo antes de cada veredito.
+
+- ESP-08 Desktop: PASSA. O app Electron nao habilitava webview,
+  mas tambem nao recusava anexacao: agora webviewTag fica desligado
+  de forma explicita e electron/main.cjs registra
+  will-attach-webview em toda janela, inclusive criada depois via
+  web-contents-created, removendo preload e preloadURL, forcando
+  nodeIntegration falso, contextIsolation e sandbox ligados e
+  recusando a anexacao. Prova estatica em
+  tests/a204-ramificacoes.test.js.
+- ESP-09 IoT/embarcado: N/A. Sem firmware nem aparelho; busca por
+  firmware, mqtt e sensor so devolve documentos de matriz.
+- ESP-10 Cloud/DevOps/SRE: PASSA. Ensaio DiRT em docs/SLO.md com
+  cenarios de pagina fora do ar e release desktop defeituosa.
+- ESP-11 Seguranca ofensiva: N/A. Sem conta: a ferramenta e local e
+  nao pede senha, como declara o proprio relatorio gerado; nao ha
+  mecanismo de bloqueio a testar.
+- ESP-12 AppSec: PASSA. Revisao de desenho registrada aqui: a
+  decisao de analisar o SVG como texto, sem renderizar nem
+  executar, foi conferida contra o requisito de nao rodar script do
+  arquivo inspecionado e de nao enviar o arquivo para fora; o
+  desenho atende e a guarda de webview desta passada fecha a
+  superficie que faltava nomear.
+- ESP-13 Privacidade/LGPD: N/A. Sem controlador nem operador
+  tratando dado pessoal: o arquivo inspecionado nao sai da maquina
+  de quem usa.
+- ESP-14 QA: PASSA. Ramificacoes de validarEntrada e avaliar
+  exercitadas em tests/a204-ramificacoes.test.js com inventario no
+  cabecalho; cobertura nao e prova de correcao.

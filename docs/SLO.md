@@ -23,3 +23,18 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Ensaio de recuperacao de desastre (DiRT, 2027-01-01)
+
+Servico em producao: a pagina publica do inspetor e o aplicativo
+desktop empacotado da mesma base. Ensaio periodico planejado, a
+cada rotacao de especialistas: simular a indisponibilidade da
+pagina publicada e, em separado, uma release desktop defeituosa,
+medindo a volta pela release anterior e a confirmacao de que a
+analise local segue funcionando sem rede. Regras de engajamento
+escritas antes: emergencia real prevalece, ensaio fora do horario
+de pico, parada imediata se quem usa for atingido alem do
+combinado. Comando e comunicacao exercitados junto, com registro
+de hora, HEAD e decisao. Esperado contra observado: nenhum arquivo
+de quem usa sai da maquina nem no ensaio. Achado vira correcao com
+dono e prazo, provada em novo ensaio.

@@ -14,6 +14,7 @@ function criarJanela() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      webviewTag: false,
     },
   });
   janela.webContents.setWindowOpenHandler(({ url }) => {
@@ -23,9 +24,31 @@ function criarJanela() {
   janela.webContents.on('will-navigate', (evento, url) => {
     if (!url.startsWith('file://')) evento.preventDefault();
   });
+  registrarGuardaWebview(janela.webContents);
   janela.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
   return janela;
 }
+// A204 ESP-08 (2027-01-01): anexacao de webview validada. Este app
+// nao usa webview (webviewTag desligado acima); se algum conteudo
+// tentar anexar uma, a anexacao e recusada e qualquer preload
+// nomeado e removido antes, porque preload de webview executa com
+// integracao Node mesmo com nodeIntegration desligado no hospedeiro.
+// A guarda vale para toda janela, inclusive criada depois, via
+// web-contents-created.
+function registrarGuardaWebview(contents) {
+  contents.on('will-attach-webview', (evento, webPreferences) => {
+    delete webPreferences.preload;
+    delete webPreferences.preloadURL;
+    webPreferences.nodeIntegration = false;
+    webPreferences.contextIsolation = true;
+    webPreferences.sandbox = true;
+    evento.preventDefault();
+  });
+}
+app.on('web-contents-created', (_evento, contents) => {
+  registrarGuardaWebview(contents);
+});
+
 // Inspecionar SVG e ler texto: camera, microfone, localizacao e
 // notificacao nao tem uso aqui, entao toda permissao do renderer e
 // negada por padrao, sem excecao nomeada.
